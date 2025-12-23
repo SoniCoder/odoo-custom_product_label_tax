@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_simple_label4x7_inherit_tax_included"
+              inherit_id="product.report_simple_label4x7">
+        <xpath expr="//strong[hasclass('o_label_price_medium') and contains(@t-out, 'pricelist._get_product_price')]" position="replace">
+            <strong class="o_label_price_medium">
+                <t t-set="product_label_qty" t-value="1.0"/>
+                <t t-set="base_price" t-value="pricelist.get_product_price(product, product_label_qty, partner=False) if pricelist else product.list_price"/>
+                <t t-set="company" t-value="product.company_id or env.company"/>
+                <t t-set="taxes_res" t-value="product.taxes_id.with_context(force_company=company.id).compute_all(
+                     price_unit=base_price, currency=product.currency_id, quantity=product_label_qty, product=product, partner=False)"/>
+                <span t-esc="taxes_res['total_included']"
+                      t-options='{"widget": "monetary", "display_currency": pricelist.currency_id or product.currency_id}'/>
+            </strong>
+        </xpath>
+    </template>
+
+    <template id="report_simple_label4x12_inherit_tax_included"
+              inherit_id="product.report_simple_label4x12">
+        <xpath expr="//strong[contains(@t-out, 'pricelist._get_product_price')]" position="replace">
+             <strong class="o_label_price_medium text-end"> <t t-set="product_label_qty" t-value="1.0"/>
+                <t t-set="base_price" t-value="pricelist.get_product_price(product, product_label_qty, partner=False) if pricelist else product.list_price"/>
+                <t t-set="company" t-value="product.company_id or env.company"/>
+                <t t-set="taxes_res" t-value="product.taxes_id.with_context(force_company=company.id).compute_all(
+                     price_unit=base_price, currency=product.currency_id, quantity=product_label_qty, product=product, partner=False)"/>
+                <span t-esc="taxes_res['total_included']"
+                      t-options='{"widget": "monetary", "display_currency": pricelist.currency_id or product.currency_id}'/>
+            </strong>
+        </xpath>
+    </template>
+
+    <template id="report_simple_label2x7_inherit_tax_included"
+              inherit_id="product.report_simple_label2x7">
+        <xpath expr="//strong[hasclass('o_label_price') and contains(@t-out, 'pricelist._get_product_price')]" position="replace">
+             <strong class="o_label_price"> <t t-set="product_label_qty" t-value="1.0"/>
+                <t t-set="base_price" t-value="pricelist.get_product_price(product, product_label_qty, partner=False) if pricelist else product.list_price"/>
+                <t t-set="company" t-value="product.company_id or env.company"/>
+                <t t-set="taxes_res" t-value="product.taxes_id.with_context(force_company=company.id).compute_all(
+                     price_unit=base_price, currency=product.currency_id, quantity=product_label_qty, product=product, partner=False)"/>
+                <span t-esc="taxes_res['total_included']"
+                      t-options='{"widget": "monetary", "display_currency": pricelist.currency_id or product.currency_id}'/>
+            </strong>
+        </xpath>
+    </template>
+
+    <template id="report_simple_label_dymo_inherit_tax_included"
+              inherit_id="product.report_simple_label_dymo">
+        <xpath expr="//strong[hasclass('o_label_price_small') and contains(@t-out, 'pricelist._get_product_price')]" position="replace">
+             <strong class="o_label_price_small"> <t t-set="product_label_qty" t-value="1.0"/>
+                <t t-set="base_price" t-value="pricelist.get_product_price(product, product_label_qty, partner=False) if pricelist else product.list_price"/>
+                <t t-set="company" t-value="product.company_id or env.company"/>
+                <t t-set="taxes_res" t-value="product.taxes_id.with_context(force_company=company.id).compute_all(
+                     price_unit=base_price, currency=product.currency_id, quantity=product_label_qty, product=product, partner=False)"/>
+                <span t-esc="taxes_res['total_included']"
+                      t-options='{"widget": "monetary", "display_currency": pricelist.currency_id or product.currency_id}'/>
+            </strong>
+        </xpath>
+    </template>
+
+</odoo>

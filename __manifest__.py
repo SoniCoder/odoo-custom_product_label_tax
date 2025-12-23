@@ -7,7 +7,7 @@
     # Load the corrected views
     'data': [
         'views/product_views.xml', # Load the variant form view change
-        'views/report_product_label_4x7.xml', # Load the label template change
+        'views/report_product_label_modifications.xml', # Load the label template change
     ],
 
     # ... rest of manifest ...
